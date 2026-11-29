@@ -1,7 +1,6 @@
 ﻿using Dapper;
 using Discount.Core.Entities;
 using Discount.Core.Interfaces;
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
 using Npgsql;
 
