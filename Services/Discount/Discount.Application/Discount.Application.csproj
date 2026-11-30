@@ -24,8 +24,4 @@
     <Protobuf Include="Protos\Discount.proto" GrpcServices="Server" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Commands\" />
-  </ItemGroup>
-
 </Project>
