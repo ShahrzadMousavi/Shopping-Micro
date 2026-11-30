@@ -2,20 +2,23 @@
 option csharp_namespace = "Discount.Application.Protos";
 
 //Requests
-message GetDiscountRequest {
+message CreateDiscountRequest {
   CouponModel coupon = 1;
 }
-message GetDisCountRequest {
+message GetDiscountRequest {
   string productName = 1;
 }
-message GetDisCountByIdRequest {
-  string id = 1;
+message GetDiscountByIdRequest {
+  string productId = 1;
 }
 message UpdateDiscountRequest {
   CouponModel coupon = 1;
 }
 message DeleteDiscountRequest {
-  int32 id = 1;
+  string productId = 1;
+}
+message DeleteDiscountByProductNameRequest  {
+  string productName = 1;
 }
 //Responses
 message CouponModel{
@@ -29,11 +32,12 @@ message DeleteDiscountResponse{
   bool success = 1;
 }
 
-//service Define
-service DiscountService {
-  rpc CreateDiscount (GetDiscountRequest) returns (CouponModel); 
-  rpc GetDisCount(GetDisCountRequest) returns(CouponModel);
-  rpc GetDisCountById(GetDisCountByIdRequest) returns(CouponModel);
+//ProtoService Define
+service DiscountProtoService {
+  rpc CreateDiscount (CreateDiscountRequest) returns (CouponModel); 
+  rpc GetDiscountByName(GetDiscountRequest) returns(CouponModel);
+  rpc GetDiscountById(GetDiscountByIdRequest) returns(CouponModel);
   rpc UpdateDiscount(UpdateDiscountRequest) returns(CouponModel);
-  rpc DeleteDiscount(DeleteDiscountRequest) returns (DeleteDiscountResponse);
+  rpc DeleteDiscountById(DeleteDiscountRequest) returns (DeleteDiscountResponse);
+  rpc DeleteDiscountByName(DeleteDiscountByProductNameRequest) returns (DeleteDiscountResponse);
 }
