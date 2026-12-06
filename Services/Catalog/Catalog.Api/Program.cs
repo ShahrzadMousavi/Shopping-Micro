@@ -20,7 +20,7 @@ builder.Services.AddApiVersioning(Options => {
     Options.AssumeDefaultVersionWhenUnspecified = true;
     Options.ReportApiVersions = true;
 });
-//Mediator
+//Register Mediator
 var assemblies=new Assembly[] {
     Assembly.GetExecutingAssembly(),
     typeof(GetAllProductBrandsQueryHandler).Assembly
@@ -54,7 +54,9 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseAuthorization();
-
 app.MapControllers();
-
+app.Map("/", async context =>
+{
+    await context.Response.WriteAsync("Communication with GRPC");
+});
 app.Run();
