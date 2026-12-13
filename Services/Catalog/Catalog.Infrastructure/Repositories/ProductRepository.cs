@@ -3,6 +3,7 @@ using Catalog.Core.Entities;
 using Catalog.Core.Repositories;
 using Catalog.Infrastructure.Data;
 using MongoDB.Driver;
+using MongoDB.Bson.Serialization.Attributes;
 
 namespace Catalog.Infrastructure.Repositories
 {

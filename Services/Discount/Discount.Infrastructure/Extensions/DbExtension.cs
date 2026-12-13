@@ -42,7 +42,7 @@ namespace Discount.Infrastructure.Extensions
                     using var cmd = new NpgsqlCommand();
                     cmd.Connection = connection;
                     //Drop Table
-                    cmd.CommandText = "DROP TABLE IF EXIST COUPON";
+                    cmd.CommandText = "DROP TABLE IF EXISTS COUPON";
                     cmd.ExecuteNonQuery();
                     //Create Table
                     cmd.CommandText = @"CREATE TABLE Coupon(Id SERIAL PRIMARY KEY,
@@ -54,10 +54,12 @@ namespace Discount.Infrastructure.Extensions
 
                     cmd.ExecuteNonQuery();
                     //Seed Data 1
-                    cmd.CommandText = "INSERT INTO Coupon(ProductName,Description,Amount,ProductId) VALUES('Essence Mascara Lash Princess','The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects. Achieve dramatic lashes with this long-lasting and cruelty-free formula.',500,'66b6a1010000000000000001')";
+                    cmd.CommandText =
+                        "INSERT INTO Coupon(ProductName, Description, Amount, ProductId) VALUES('Adidas Quick Force Indoor Badminton Shoes', 'Shoe Discount', 500, '602d2149e773f2a3990b47f5');";
                     cmd.ExecuteNonQuery();  
                     //Seed Data 2
-                    cmd.CommandText = "INSERT INTO Coupon(ProductName,Description,Amount,ProductId) VALUES('Eyeshadow Palette with Mirror','The Eyeshadow Palette with Mirror offers a versatile range of eyeshadow shades for creating stunning eye looks. With a built-in mirror, it's convenient for on-the-go makeup application.',700,'66b6a1010000000000000002')";
+                    cmd.CommandText =
+                        "INSERT INTO Coupon(ProductName, Description, Amount, ProductId) VALUES('Yonex VCORE Pro 100 A Tennis Racquet (270gm, Strung)', 'Racquet Discount', 700, '992d2149e773f2a3990b47fa');";
                     cmd.ExecuteNonQuery();
                     break;
                 }

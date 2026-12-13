@@ -3,23 +3,41 @@ services:
   catalogdb:
     image: mongo
 
-  #Catalog.Api
+  #Catalog.API
   catalog.api:
     image: ${DOCKER_REGISTRY-}catalogapi
     build:
       context: .
       dockerfile: Services/Catalog/Catalog.Api/Dockerfile
 
+  #DiscountDB
+  discountdb:
+    image: postgres
+
+  #PostgresAdmin
+  pgadmin:
+    image: dpage/pgadmin4
+
   #BasketDB
   basketdb:
     image: redis
 
-  #Basket.Api
+  #Basket.API
   basket.api:
     image: ${DOCKER_REGISTRY-}basketapi
     build:
       context: .
       dockerfile: Services/Basket/Basket.Api/Dockerfile
 
+  #Discount.API
+  discount.api:
+    image: ${DOCKER_REGISTRY-}discountapi
+    build:
+      context: .
+      dockerfile: Services/Discount/Discount.Api/Dockerfile
+
+
 volumes:
  mongo_data:
+ postgres_data:
+ pgadmin_data:

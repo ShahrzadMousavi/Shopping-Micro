@@ -4,6 +4,8 @@ using System.Reflection;
 using Basket.Application.Queries.GetBasket;
 using Basket.Core.Repositories;
 using Basket.Infrastructure.Services;
+using Basket.Application.GrpcService;
+using Discount.Application.Protos;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,7 +13,12 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
-
+//GRPC
+builder.Services.AddScoped<DiscountGrpcService>();
+builder.Services.AddGrpcClient<DiscountProtoService.DiscountProtoServiceClient>(options =>
+{
+    options.Address = new Uri(builder.Configuration["GrpcSettings:DiscountUrl"]!);
+});
 //Register AutoMapper
 builder.Services.AddAutoMapper(cfg => cfg.AddProfile<ProfileMapper>());
 

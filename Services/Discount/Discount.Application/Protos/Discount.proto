@@ -32,6 +32,7 @@ message DeleteDiscountResponse{
   bool success = 1;
 }
 
+
 //ProtoService Define
 service DiscountProtoService {
   rpc CreateDiscount (CreateDiscountRequest) returns (CouponModel); 

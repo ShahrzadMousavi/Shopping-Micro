@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Basket.Application.GrpcService;
 using Basket.Application.Responses;
 using Basket.Core.Entities;
 using Basket.Core.Repositories;
@@ -11,10 +12,21 @@ namespace Basket.Application.Commands.CreateBasket
         public string UserName { get; set; } = userName;
         public List<ShoppingCartItem> Items { get; set; } = items;
     }
-    public class CreateBasketCommandHandler(IBasketRepository basketRepository,IMapper mapper) : IRequestHandler<CreateBasketCommand, ShoppingCartResponse>
+    public class CreateBasketCommandHandler
+        (IBasketRepository basketRepository,
+        IMapper mapper,
+        DiscountGrpcService discountGrpcService)
+        : IRequestHandler<CreateBasketCommand, ShoppingCartResponse>
     {
         public async Task<ShoppingCartResponse> Handle(CreateBasketCommand request, CancellationToken cancellationToken)
         {
+            //Add and push Discount by GRPC
+            foreach (var product in request.Items)
+            {
+                var discount = await discountGrpcService.GetDiscountByProductId(product.ProductId!);
+                product.Price -= discount.Amount;
+            }
+            //Create Basket
             var shoppingCart=mapper.Map<ShoppingCart>(request);
             await basketRepository.UpdateBasket(shoppingCart);
             return mapper.Map<ShoppingCartResponse>(shoppingCart);
