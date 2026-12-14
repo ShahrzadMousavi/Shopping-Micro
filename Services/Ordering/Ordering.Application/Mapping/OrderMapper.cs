@@ -1,4 +1,5 @@
 ﻿using Mapster;
+using Ordering.Application.Features.Commands.CheckoutOrder.CheckoutOrder;
 using Ordering.Application.Responses;
 using Ordering.Core.Entities;
 
@@ -9,6 +10,7 @@ namespace Ordering.Application.Mapping
         public void Register(TypeAdapterConfig config)
         {
             config.NewConfig<OrderResponse, Order>();
+            config.NewConfig<CheckoutOrderCommand, Order>();
             config.NewConfig<Order, OrderResponse>();
         }
     }
