@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
+using Microsoft.Extensions.Configuration;
 
 namespace Ordering.Infrastructure.Data
 {
@@ -9,7 +10,13 @@ namespace Ordering.Infrastructure.Data
         public OrderContext CreateDbContext(string[] args)
         {
             var optionsBuilder=new DbContextOptionsBuilder<OrderContext>();
-            optionsBuilder.UseSqlServer("Database=OrderDb;");
+            //appSettings.json
+            var configuration=new ConfigurationBuilder()
+                .SetBasePath(Directory.GetCurrentDirectory())
+                .AddJsonFile("appsettings.json")
+                .Build();
+            var connectionString=configuration.GetConnectionString("OrderingConnectionString");
+            optionsBuilder.UseSqlServer(connectionString);
             //Seed Data EF Core 9
             //optionsBuilder.UseAsyncSeeding(async (context, _, token) =>
             //{
