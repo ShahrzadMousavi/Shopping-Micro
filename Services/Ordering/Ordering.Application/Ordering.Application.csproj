@@ -18,7 +18,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Features\Commands\UpdateOrder\" />
+    <Folder Include="Features\Validators\" />
   </ItemGroup>
 
 </Project>
