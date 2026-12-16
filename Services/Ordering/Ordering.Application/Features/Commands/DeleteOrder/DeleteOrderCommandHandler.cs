@@ -13,7 +13,7 @@ namespace Ordering.Application.Features.Commands.DeleteOrder
         public async Task Handle(DeleteOrderCommand request, CancellationToken cancellationToken)
         {
             var order = await orderRepository.GetByIdAsync(request.Id);
-            if (order == null) throw new OrderNotFoundException(nameof(order), request.Id);
+            if (order == null) throw new GlobalNotFoundException(nameof(order), request.Id);
             orderRepository.DeleteAsync(order);
         }
     }
