@@ -36,7 +36,8 @@ public static class ApplicationServices
         #region Pipeline
         //Pipeline
         services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationsBehavior<,>));
-        return services; 
+        services.AddTransient(typeof(IPipelineBehavior<,>), typeof(UnhandledExceptionBehavior<,>));
         #endregion
+        return services;
     }
 }
